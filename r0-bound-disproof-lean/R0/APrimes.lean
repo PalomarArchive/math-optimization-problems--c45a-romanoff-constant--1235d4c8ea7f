@@ -5,6 +5,7 @@ public import R0.DataA0
 public import R0.DataA1
 public import R0.DataA2
 public import R0.DataA3
+import R0.DataB7
 
 @[expose] public section
 

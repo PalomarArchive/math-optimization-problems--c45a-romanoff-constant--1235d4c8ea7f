@@ -1,6 +1,7 @@
 module
 
 public import R0.Defs
+import R0.DataB5
 
 @[expose] public section
 

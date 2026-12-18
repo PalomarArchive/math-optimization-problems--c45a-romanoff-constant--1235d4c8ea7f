@@ -5,6 +5,7 @@ public import R0.Theory
 public import R0.APrimes
 public import R0.TopStates
 public import R0.DataB7
+import R0.VerifyB3
 
 @[expose] public section
 
