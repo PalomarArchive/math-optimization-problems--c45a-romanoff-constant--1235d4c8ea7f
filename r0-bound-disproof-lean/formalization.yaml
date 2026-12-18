@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Lean Certificate for the Refutation of Pintz's R_0 Bound"
+  description: >-
+    Lean 4.36.0 formalization proving the existence of a finite set S of
+    positive odd squarefree integers whose finite subsum of the auxiliary
+    series R_0 exceeds 193656/100000 = 1.93656. The implicit witness achieves
+    lower bound 1936562059570 / 10^12 = 1.936562059570, which combined outside
+    Lean with nonnegativity of the summands of R_0 and C_0 > 0.6601618158
+    contradicts Pintz (2006) Lemma 2'' (C_0 * R_0 < 1.2784421041).
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11P32"
+    - "11Y60"
+    - "11A07"
+
+sources:
+  - title: "Refuting Pintz's R_0 Upper Bound and New Certified Lower Bounds for Romanoff's Constant via Exact Conditional Moment Contraction"
+    authors:
+      - "Lluis Eriksson"
+    id: "https://airr.science/papers/ARR-2026-67SVA6J4588YQS5T/"
+    type: "other"
+    location: "AIRR preprint ARR-2026-67SVA6J4588YQS5T (2026)"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Earlier refutation of Pintz's bound by exact integer computation
+      (R_0 > 1.936666046253), together with a separate interval enclosure
+      (1.936677367451 < R_0 < 1.936832955) and Lean checks for parts of the
+      algebraic argument and 71 listed multiplicative orders. Since R_0 is the
+      limit of its partial sums and exceeds 1.93656, some finite subsum exceeds
+      1.93656. This formalization verifies a finite-subsum certificate
+      (1.936562059570 > 1.93656) using a 1,599-prime construction.
+  - title: "A note on Romanov's constant"
+    authors:
+      - "János Pintz"
+    id: "doi:10.1007/s10474-006-0060-6"
+    type: "paper"
+    location: "Acta Mathematica Hungarica 112 (2006), 1-14, Lemma 2''"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Lemma 2'' states the disputed bound C_0 * R_0 < 1.2784421041."
+  - title: "Linnik's approximation to Goldbach's conjecture, and other problems"
+    authors:
+      - "David J. Platt"
+      - "Timothy S. Trudgian"
+    id: "arxiv:1404.5669"
+    type: "paper"
+    location: "Journal of Number Theory 153 (2015), 54-62, p. 55, eq. (3)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Quotes J. W. Wrench's numerical value for the twin-prime constant giving
+      C_0 > 0.6601618158, used outside Lean to convert Pintz's Lemma 2''
+      (C_0 * R_0 < 1.2784421041) to the threshold 1.93656.
+  - title: "Romanoff's constant C_45 (teorth/optimizationproblems entry 45a)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/45a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/45a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Entry 45a distinguishes C_45 from R_0 and cites Eriksson's refutation."
+
+related_formalizations:
+  - id: "https://github.com/lluiseriksson/romanoff-lower-bound-c45/tree/d4ecf211cf57bf5373dab7c2b2795041fc03e3c9"
+    relationship: "other"
+    note: >-
+      Companion Lean code for Eriksson (2026), checking algebraic components,
+      integer threshold comparisons, and 71 listed multiplicative orders. The
+      present repository proves the finite-subsum inequality directly from set
+      membership, weights, and Mathlib's orderOf in Lean.
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI assisted the Lean 4.36.0 primality, order-bound, and sparse-DP
+        proofs. Separate offline scripts selected the 1,599 primes and 12,805
+        transitions (search scripts not included).
+
+status:
+  scope: >-
+    Proves RomanoffR0Disproof.TargetStatement via the root-namespace
+    declaration solution in Solution.lean. The only placeholder sorry is in
+    Challenge.lean (not imported by Solution.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "solution"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: |
+    Compared to Pintz (2006) Lemma 2'' (C_0 * R_0 < 1.2784421041):
+    (1) Solution.lean proves that a finite subsum over a finite set S of positive odd squarefree integers exceeds 193656/100000; Challenge.lean specifies the target. The infinite series R_0 and its convergence are not formalized in Lean.
+    (2) Identifying this finite subsum with terms of Pintz's positive series R_0 and multiplying by C_0 > 0.6601618158 (Platt and Trudgian 2015, p. 55, eq. (3), quoting Wrench; 0.6601618158 * 1.93656 = 1.278442966005648 > 1.2784421041) to contradict C_0 * R_0 < 1.2784421041 are steps outside Lean.
+    (3) No bound on Romanoff's constant C_45 is proved.
+
+review:
+  status: "unreviewed"
+
+alignment:
+  namespace: "RomanoffR0Disproof"
+  statements:
+    - source: "Finite subsum exceeding 193656/100000 = 1.93656"
+      lean: "solution"
+      module: "Solution"
+      status: "proved"
+      note: "Root-namespace theorem (outside RomanoffR0Disproof); asserts the existence of a finite set S, which need not be an initial segment."
+    - source: "Trial-division primality and order upper-bound soundness"
+      lean: "RomanoffR0Disproof.isGoodPrimeOrd_sound"
+      module: "R0.Theory"
+      status: "proved"
+      note: "Checks trial-division primality (< 177,241) and p | 2^t - 1 for positive t to upper-bound ord_p(2)."
+    - source: "Table-backed sparse DP soundness"
+      lean: "RomanoffR0Disproof.runChunk_valid"
+      module: "R0.Theory"
+      status: "proved"
+      note: "Maintains pairwise-disjoint odd squarefree prime-product families with downward-rounded rational lower bounds."
