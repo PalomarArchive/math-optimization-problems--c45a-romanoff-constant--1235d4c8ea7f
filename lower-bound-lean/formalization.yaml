@@ -2,16 +2,20 @@
 version: "v0.4"
 
 project:
-  name: "Certified Lower Bound d >= 0.10834 on Romanoff's Constant (C_45a) without Pintz (2006) Lemma 2''"
+  name: "Conditional Certified Lower Bound d >= 0.10834 on Romanoff's Constant (C_45a) without Pintz (2006) Lemma 2''"
   description: >-
-    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization certifying
+    Lean 4.36.0 and Mathlib v4.36.0 conditional lower-bound certificate proving
     d >= 10834/100000 = 0.10834 for Romanoff's constant (C_45a in
-    teorth/optimizationproblems), strictly improving the live baseline 0.107648
-    while avoiding the disproved Pintz (2006) Lemma 2'' inequality R_0 < 1.93656.
-    Combines a dual-bound 32x32 table-backed sparse dynamic program over 177
-    verified odd primes with exact 7-prime CRT cyclic-shift orbit compression
-    of all 7,912,905 residue classes modulo L = 3*5*7*11*13*17*31 into 822
-    orbits.
+    teorth/optimizationproblems) from the three explicit analytic hypotheses
+    stated in Challenge.lean:TargetStatement (Wrench 1961, Khalfalah-Pintz 2006
+    Theorem 2, and Elsholtz-Schlage-Puchta 2018 CAP = 8 moment bound), strictly
+    improving the live baseline 0.107648 while avoiding the disproved Pintz
+    (2006) Lemma 2'' inequality R_0 < 1.93656. Combines a dual-bound 32x32
+    table-backed sparse dynamic program over 177 verified odd primes (producing
+    certified upper bounds B_g^hi and lower bound R0_lo = 1.934218461619) with
+    a weighted reduction of 7,912,905 residue classes modulo L = 3*5*7*11*13*17*31
+    via 120-bit excluded-exponent masks under cyclic rotation into 822 canonical
+    mask-orbit representatives.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -27,7 +31,7 @@ classification:
     - "11A07"
 
 sources:
-  - title: "Certified Lower Bound d >= 0.10834 on Romanoff's Constant via Dual-Bound Sparse DP and 7-Prime Shift-Orbit Compression"
+  - title: "Conditional Certified Lower Bound d >= 0.10834 on Romanoff's Constant via Dual-Bound Sparse DP and 120-Bit Mask-Orbit Compression"
     authors:
       - "G. Du"
     type: "original-proof"
@@ -35,12 +39,15 @@ sources:
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      First presentation of this Lean certificate constructing S_cop <= S_all from
-      177 verified odd primes (< 177,241) with simultaneous certified upper bounds on
-      divisor sums B_g and lower bound R0_lo = 1.934218461619, compressing all
-      7,912,905 residue classes mod L into 822 shift orbits, and certifying
-      d >= 10834/100000 using only R_0 <= 1.93780, C_0 <= 0.66016181585, and the
-      CAP = 8 moment bound (avoiding the disproved Pintz 2006 Lemma 2'' bound).
+      First presentation of this conditional Lean certificate constructing
+      S_cop <= S_all from 177 verified odd primes (< 177,241) with simultaneous
+      certified upper bounds B_g^hi (upward rounding) on divisor buckets and
+      lower bound R0_lo = 1.934218461619 (downward rounding), mapping all
+      7,912,905 residue classes mod L to 120-bit excluded-exponent masks grouped
+      into 822 cyclic-rotation mask-orbit representatives, and deriving
+      d >= 10834/100000 conditionally on R_0 <= 1.93780, C_0 <= 0.66016181585,
+      and the CAP = 8 moment bound (avoiding the disproved Pintz 2006 Lemma 2''
+      bound).
   - title: "On Romanov's constant"
     authors:
       - "Christian Elsholtz"
@@ -69,6 +76,22 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "Published refereed upper bound R_0 <= 1.93780 assumed as a hypothesis in TargetStatement (avoiding Pintz 2006 Lemma 2'')."
+  - title: "Refuting Pintz's R_0 Upper Bound and New Certified Lower Bounds for Romanoff's Constant via Exact Conditional Moment Contraction"
+    authors:
+      - "Lluis Eriksson"
+    id: "https://airr.science/papers/ARR-2026-67SVA6J4588YQS5T/"
+    type: "preprint"
+    location: "AIRR preprint ARR-2026-67SVA6J4588YQS5T (2026); code: https://github.com/lluiseriksson/romanoff-lower-bound-c45"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Prior work refuting Pintz's R_0 upper bound by exact integer computation
+      (R_0 > 1.936666046253) and interval arithmetic (1.936677367451 < R_0 <
+      1.936832955) with Lean checks for parts of the algebraic argument and 71
+      listed multiplicative orders, and deriving new certified lower bounds for
+      Romanoff's constant via exact conditional moment contraction. The specific
+      density lower bound from this preprint is not reproduced or checked in
+      this repository.
   - title: "Romanoff's constant C_45a (teorth/optimizationproblems)"
     id: "https://teorth.github.io/optimizationproblems/constants/45a.html"
     type: "other"
@@ -96,11 +119,15 @@ automation:
 
 status:
   scope: >-
-    Complete end-to-end proof of RomanoffC45aLB.TargetStatement certifying
-    (10834 : R) / 100000 <= d from three explicit published analytic hypotheses
-    (C_0 <= 0.66016181585, R_0 <= 1.93780, and the CAP = 8 moment bound),
-    verified in pure Lean 4.36.0 module format without native_decide or custom
-    axioms, where Solution does not import Challenge.
+    Conditional Lean 4.36.0 certificate proving RomanoffC45aLB.TargetStatement,
+    which derives (10834 : R) / 100000 <= d from three explicit hypotheses
+    (C_0 <= 0.66016181585, the combined finite-sum and bucket-remainder bound
+    from R_0 <= 1.93780, and the CAP = 8 moment bound for every j : Fin L_MOD -> N
+    with 1 <= j k). Verified in pure Lean 4.36.0 module format without
+    native_decide or custom axioms, where Solution does not import Challenge.
+    Does not formalize the analytic definitions/proofs of d, C_0, R_0, B^true,
+    Wrench (1961), Khalfalah-Pintz (2006) Theorem 2, Elsholtz-Schlage-Puchta
+    (2018), or the offline search scripts.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -126,9 +153,21 @@ status:
 
 fidelity:
   divergences: >-
-    None. All three published analytic inputs appear explicitly as hypotheses in
-    Challenge.lean:TargetStatement, and Real.log 2 is Mathlib's exact Real.log 2
-    bounded internally via Mathlib's Real.log_two_gt_d9 and Real.log_two_lt_d9.
+    Conditional formalization: the analytic definitions of Romanoff's lower
+    density d, twin-prime constant C_0, series R_0, and exact bucket sums
+    B^true, the proofs of Wrench (1961), Khalfalah-Pintz (2006) Theorem 2, and
+    Elsholtz-Schlage-Puchta (2018) CAP = 8, and the positive-term bridge
+    yielding the universally quantified finite-pair hypothesis in
+    Challenge.lean:TargetStatement all lie outside Lean. Inside Lean, Real.log 2
+    is bounded by the local lemma RomanoffC45aLB.log2_bounds
+    (C45a/OrbitsTheory.lean, lines 1048-1085) using Mathlib's Real.exp_bound'
+    (lower bound, n = 8, x = 6931471803/160000000000 raised to the 16th power)
+    and Real.sum_le_exp_of_nonneg (upper bound, n = 8,
+    x = 6931471808/160000000000 raised to the 16th power) with exact rational
+    arithmetic via norm_num, rather than Mathlib's Real.log_two_gt_d9 /
+    Real.log_two_lt_d9 (an inline comment at line 1046 is outdated).
+    Bucket values B_g^hi are certified upper bounds produced by upward rounding,
+    not exact divisor sums.
 
 review:
   status: "unreviewed"
@@ -136,26 +175,31 @@ review:
 alignment:
   namespace: "RomanoffC45aLB"
   statements:
-    - source: "Lower bound d >= 10834/100000 on Romanoff's constant (C_45a)"
+    - source: "Conditional lower bound d >= 10834/100000 on Romanoff's constant (C_45a)"
       lean: "solution"
       module: "Solution"
       status: "proved"
-      note: "End-to-end proof of TargetStatement from the three explicit published hypotheses."
+      note: "Proves TargetStatement conditionally on the three explicit analytic hypotheses."
     - source: "Dual-bound 32x32 sparse DP extraction for S_cop <= S_all"
       lean: "RomanoffC45aLB.stage1_stage2_extract"
       module: "C45a.Theory"
       status: "proved"
-      note: "Certifies simultaneous upper bounds on B_g and lower bound on R0_lo over the exact same family."
-    - source: "Exact 7-prime CRT cyclic-shift orbit collapse"
+      note: "Certifies simultaneous upward-rounded upper bounds B_g^hi (Bcop i <= Bhi i) and downward-rounded lower bound R0_lo over the exact same finite family."
+    - source: "Weighted reduction of 7,912,905 residue classes to 822 120-bit mask orbits"
       lean: "RomanoffC45aLB.sum_fin_L_MOD_eq_finalTable"
       module: "C45a.OrbitStep6"
       status: "proved"
-      note: "Compresses all 7,912,905 residue classes modulo L into 822 canonical shift orbits."
-    - source: "Analytic closure with Mathlib Real.log 2 and M * R0_tail dominance"
+      note: "Maps residue classes mod L to 120-bit excluded-exponent masks (maskOfFin), groups them under cyclic rotation (rotMask) with multiplicities as weights, and preserves sums of shift-invariant statistics (goodCountMask, sqSumMask, jOfMask)."
+    - source: "Enclosure 6931471803/10^10 < Real.log 2 < 6931471808/10^10"
+      lean: "RomanoffC45aLB.log2_bounds"
+      module: "C45a.OrbitsTheory"
+      status: "proved"
+      note: "Local lemma proved via Mathlib's Real.exp_bound' (lower, n = 8, x = 6931471803/160000000000, exp(x)^16 < 2) and Real.sum_le_exp_of_nonneg (upper, n = 8, x = 6931471808/160000000000, 2 < exp(x)^16) with norm_num, not Real.log_two_gt_d9/lt_d9."
+    - source: "Analytic closure with log2_bounds and M * R0_tail dominance"
       lean: "RomanoffC45aLB.final_analytic_step"
       module: "C45a.OrbitsTheory"
       status: "proved"
-      note: "Combines the 16 dominance bounds, R0_lo, and Real.log_two_gt_d9/lt_d9."
+      note: "Combines Bcop i <= Bhi i, Bcop i <= Btrue i, the 16 dominance bounds, R0_lo, and log2_bounds."
 
 acknowledgements: >-
   Built on Lean 4.36.0 and Mathlib v4.36.0.
