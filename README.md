@@ -1,19 +1,17 @@
-# A Lean Certificate for the Refutation of Pintz's $R_0$ Bound
+# Romanoff's Constant (`C_45a`) — Lean 4.36.0 Formalizations
 
-In Lean 4.36.0 (`Mathlib v4.36.0`), we prove that there exists a finite set $S$ of positive odd squarefree integers satisfying
+This repository contains two Lean 4.36.0 (`Mathlib v4.36.0`) formalizations related to Romanoff's constant (`C_45a` in `teorth/optimizationproblems`):
 
-$$\sum_{m \in S} \frac{f(m)}{\operatorname{ord}_m(2)} > \frac{193656}{100000} = 1.93656, \qquad f(m) = \prod_{p \mid m} \frac{1}{p - 2},$$
+## Contents
 
-where $f(1) = 1$ and $\operatorname{ord}_1(2) = 1$. Every term of the auxiliary series $R_0 = \sum_{m \ge 1,\, 2 \nmid m,\, \mu^2(m)=1} f(m)/\operatorname{ord}_m(2)$ is positive. Combined outside Lean with the twin-prime constant bound $C_0 > 0.6601618158$ (quoted from Wrench in Platt and Trudgian 2015, p. 55, eq. (3), [arXiv:1404.5669](https://arxiv.org/abs/1404.5669)), this finite subsum contradicts the published upper bound $C_0 R_0 < 1.2784421041$ of J. Pintz (2006, Lemma $2''$).
-
-L. Eriksson ([AIRR preprint ARR-2026-67SVA6J4588YQS5T](https://airr.science/papers/ARR-2026-67SVA6J4588YQS5T/)) previously refuted Pintz's bound via exact integer computation ($R_0 > 1.936666046253$) and a separate interval enclosure ($1.936677367451 < R_0 < 1.936832955$). This repository verifies a weaker finite-subsum certificate ($1.936562059570 > 1.93656$) inside Lean; see [`r0-bound-disproof-lean/README.md`](r0-bound-disproof-lean/README.md) for details, proof architecture, and verification scope.
+- [`lower-bound-lean/`](lower-bound-lean/) — **Certified lower bound $d \ge 10834/100000 = 0.10834$** on Romanoff's constant (`solution : RomanoffC45aLB.TargetStatement`), strictly improving the live baseline $0.107648$ from three explicit published analytic hypotheses ($C_0 \le 0.66016181585$, Khalfalah–Pintz 2006 Theorem 2 $R_0 \le 1.93780$, and Elsholtz–Schlage-Puchta 2018 `CAP = 8` moment bound) while avoiding the disproved Pintz (2006) Lemma $2''$ inequality $R_0 < 1.93656$. See [`lower-bound-lean/README.md`](lower-bound-lean/README.md).
+- [`r0-bound-disproof-lean/`](r0-bound-disproof-lean/) — **Published companion finite-subsum certificate refuting Pintz's $R_0$ bound** (`PALOMAR-2026-12-19-000209 v1`, commit `17edc1fb552d`, `solution : RomanoffR0Disproof.TargetStatement`): proves there exists a finite set $S$ of positive odd squarefree integers with $\sum_{m \in S} f(m)/\operatorname{ord}_m(2) > 193656/100000 = 1.93656$, contradicting Pintz (2006, Lemma $2''$) when combined outside Lean with $C_0 > 0.6601618158$. L. Eriksson ([AIRR preprint ARR-2026-67SVA6J4588YQS5T](https://airr.science/papers/ARR-2026-67SVA6J4588YQS5T/)) previously refuted Pintz's bound via exact integer computation and interval arithmetic. See [`r0-bound-disproof-lean/README.md`](r0-bound-disproof-lean/README.md).
+- `SHA256SUMS.txt` — SHA-256 integrity manifest for all tracked files, excluding `SHA256SUMS.txt` itself.
 
 ## Building
 
-All Lean sources and checksums live in [`r0-bound-disproof-lean/`](r0-bound-disproof-lean/). Main declaration: `solution : RomanoffR0Disproof.TargetStatement` in `r0-bound-disproof-lean/Solution.lean`.
-
 ```bash
-cd r0-bound-disproof-lean
+cd lower-bound-lean   # or r0-bound-disproof-lean
 lake exe cache get
 lake build
 ```
